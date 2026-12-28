@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-0b5c6b)](LICENSE)
 ![Dependencies: none to install](https://img.shields.io/badge/dependencies-none_to_install-0b5c6b)
 
-[Live demo](https://kvsp7.github.io/dropyourfiles/?demo=1) · [Get started](https://kvsp7.github.io/dropyourfiles/) · [Documentation](docs/DOCUMENTATION.md) · [Security](SECURITY.md)
+[Live demo](https://kvsp7.github.io/dropyourfiles/?demo=1) · [Get started](#getting-started) · [Documentation](docs/DOCUMENTATION.md) · [Security](SECURITY.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screens-dark.webp">
@@ -40,14 +40,51 @@ maintain and no service involved other than GitHub.
 ## Getting started
 
 **Requirements:** a GitHub account with two-factor authentication, and a current desktop or mobile browser.
+You do this once.
 
-Open the **[setup guide](https://kvsp7.github.io/dropyourfiles/)**. It links to the right GitHub page for each step:
+### 1. Put the page online
 
-1. Fork this repository.
-2. Enable GitHub Pages in the fork.
-3. Open your page and complete the setup.
+1. **[Fork this repository](../../fork)** and press **Create fork**. Keep the name `dropyourfiles`.
+2. In your fork, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, choose the branch `main` and the
+   folder `/ (root)`, and press **Save**.
+4. Wait one to two minutes, then open `https://YOUR-USERNAME.github.io/dropyourfiles/`.
+   If GitHub shows a 404 page, wait a little longer and reload.
 
-For manual installation, see the [documentation](docs/DOCUMENTATION.md#set-it-up-from-zero).
+### 2. Create the private repository for your files
+
+On your new page, confirm that the site is yours, then follow the link to create a repository:
+
+1. Keep the suggested name `my-drops`.
+2. Set the visibility to **Private**. Do not add any files.
+3. Press **Create repository**, return to your page, and press **Next**.
+
+### 3. Create an access token
+
+The page opens GitHub's token form with the name, lifetime and permission filled in.
+
+1. Under **Repository access**, choose **Only select repositories** and select `my-drops`.
+2. Under **Permissions**, check that **Contents** is set to **Read and write**.
+3. Press **Generate token**, copy the token, paste it into your page, and press **Check the token**.
+
+### 4. Choose how to unlock
+
+1. Keep **Generate a passphrase**. Write down the six words, and type them back to confirm.
+2. Leave the recovery code ticked. It lets you back in if you forget the words.
+3. Optionally, turn on file encryption. Files are then unreadable to GitHub, but are lost if you lose both
+   the passphrase and your passkeys. No recovery code is available in this mode.
+4. Press **Lock the token**.
+
+### 5. Save the configuration
+
+1. Press **Open GitHub to save it**. GitHub opens with `dropnest-config.json` already filled in.
+2. Press **Commit changes**, and confirm.
+3. Return to your page, wait a minute, and press **Is it in place?**.
+
+Your page is ready. Unlock it with your six words on any device. To unlock with a fingerprint, face or PIN,
+choose **Add a passkey on this device** on the unlock screen.
+
+If something does not work, see [Troubleshooting](docs/DOCUMENTATION.md#troubleshooting).
 
 ## How it works
 
