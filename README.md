@@ -11,8 +11,8 @@ No server, no app to install.
 </p>
 
 <p align="center">
-<a href="https://vspk7.github.io/dropyourfiles/?demo=1"><strong>Try the demo</strong></a> ·
-<a href="https://vspk7.github.io/dropyourfiles/">Get your own</a> ·
+<a href="https://kvsp7.github.io/dropyourfiles/?demo=1"><strong>Try the demo</strong></a> ·
+<a href="https://kvsp7.github.io/dropyourfiles/">Get your own</a> ·
 <a href="docs/DOCUMENTATION.md">Documentation</a>
 </p>
 
@@ -33,7 +33,7 @@ No server, no app to install.
 
 ## Set it up
 
-**[Start here](https://vspk7.github.io/dropyourfiles/).** The page opens the right place on GitHub for each step:
+**[Start here](https://kvsp7.github.io/dropyourfiles/).** The page opens the right place on GitHub for each step:
 
 1. Make your copy (a fork)
 2. Switch it on

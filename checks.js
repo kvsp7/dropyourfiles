@@ -93,20 +93,18 @@ export async function fetchConfig() {
   return r.json();
 }
 
-// The passkeys that were added after setup: dropnest-passkey-1.json, -2 and so on, up to the first
-// number that is free. One that is damaged or belongs to an older setup is left out.
+// The passkeys that were added after setup: dropnest-passkey-1.json, -2 and so on. Every number is
+// looked at, so any of the files can be deleted without the others stopping. A new one gets the first
+// free number. One that is damaged or belongs to an older setup is left out.
 export async function fetchPasskeys(config) {
-  const more = [];
-  let n = 1;
-  for (; n <= S.MAX_PASSKEYS; n++) {
+  const all = await Promise.all(Array.from({ length: S.MAX_PASSKEYS }, async (_, i) => {
     try {
-      const r = await fetch(`./dropnest-passkey-${n}.json`, { cache: 'no-store' });
-      if (r.status === 404) break;
-      const k = r.ok ? await r.json() : null;
-      if (goodPasskey(k) && k.setupId === config.setupId) more.push(k);
-    } catch { /* the passphrase works without it */ }
-  }
-  return { more, free: n <= S.MAX_PASSKEYS ? n : 0 };
+      const r = await fetch(`./dropnest-passkey-${i + 1}.json`, { cache: 'no-store' });
+      if (r.status === 404) return 'free';
+      return r.ok ? await r.json() : null;
+    } catch { return null; /* the passphrase works without it */ }
+  }));
+  return { more: all.filter((k) => goodPasskey(k) && k.setupId === config.setupId), free: all.indexOf('free') + 1 };
 }
 
 async function siteFiles() {

@@ -120,7 +120,7 @@ You need a GitHub account with two-step login and a current version of Chrome, E
 
 ### Part 1: put the page online
 
-The easy way: open [the project's page](https://vspk7.github.io/dropyourfiles/). It takes you to the right place on GitHub for each step. By hand:
+The easy way: open [the project's page](https://kvsp7.github.io/dropyourfiles/). It takes you to the right place on GitHub for each step. By hand:
 
 1. On GitHub, open the project and press **Fork**, then "Create fork".
 2. In your fork, open Settings, Pages. Choose the branch `main` and the folder `/ (root)`, and press Save.
@@ -302,7 +302,7 @@ The project was called dropnest until December 2026. The old name stays in `drop
 
 ## Testing and publishing changes
 
-On 29 December 2026 all 352 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
+On 29 December 2026 all 353 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
 
 | Command | What it does |
 | --- | --- |

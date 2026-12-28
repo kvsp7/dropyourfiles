@@ -1150,11 +1150,11 @@ await part('getting a copy, on the address of the project', async () => {
   let mine = null; // what GitHub says about the copy
   await N.route('https://api.github.com/repos/some-one/**', (r) => (mine ? r.fulfill({ json: mine, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, json: {}, headers: { 'access-control-allow-origin': '*' } })));
   const to = (n) => N.getByRole('link', { name: n }).getAttribute('href');
-  await N.goto('https://vspk7.github.io/dropyourfiles/');
+  await N.goto('https://kvsp7.github.io/dropyourfiles/');
   ok(await sees(N, 'Get your own page') && await btn(N, 'This is my site').count() === 0, 'the project\'s own address offers a copy, not the setup');
-  ok(await to('Make my copy on GitHub') === 'https://github.com/vspk7/dropyourfiles/fork', 'the first button opens the fork page');
+  ok(await to('Make my copy on GitHub') === 'https://github.com/kvsp7/dropyourfiles/fork', 'the first button opens the fork page');
   await shot(N, '39-start-1');
-  await N.getByLabel('Your GitHub user name').fill('vspk7');
+  await N.getByLabel('Your GitHub user name').fill('kvsp7');
   await btn(N, 'Next').click();
   ok(await sees(N, 'This is the project itself'), 'the project itself is not taken for a copy');
   await N.getByLabel('Your GitHub user name').fill('@Some-One');
@@ -1174,7 +1174,7 @@ await part('getting a copy, on the address of the project', async () => {
   await shot(N, '39-start-3');
   await N.goto('https://some-one.github.io/dropyourfiles/');
   ok(await btn(N, 'This is my site').isVisible() || await sees(N, 'Make sure this site is yours'), 'on the copy, the setup starts');
-  await N.goto('https://vspk7.github.io/dropyourfiles/');
+  await N.goto('https://kvsp7.github.io/dropyourfiles/');
   await N.getByLabel('Your GitHub user name').fill('https://github.com/Some-One/other-name');
   await btn(N, 'Next').click();
   ok(await to('Open the settings') === 'https://github.com/Some-One/other-name/settings/pages', 'a copy with another name works too');
@@ -1384,6 +1384,11 @@ await part('words and a passkey together', async () => {
     await page.getByRole('tab', { name: 'Drop your files' }).waitFor();
     ok(true, `with two passkeys on the site, the ${which} device opens with its own`);
   }
+  delete keyFiles['dropnest-passkey-1.json'];
+  await btn(other, 'Lock').click();
+  await btn(other, 'Unlock with your passkey').click();
+  await other.getByRole('tab', { name: 'Drop your files' }).waitFor();
+  ok(await other.evaluate(async () => (await (await import('./checks.js')).fetchPasskeys(await (await fetch('./dropnest-config.json')).json())).free) === 1, 'when the first file is deleted, the second still works, and the next one gets the free number');
   await other.context().close();
   await btn(K, 'Lock').click();
   { const x = JSON.parse(file1); x.setupId = 'ffffffffffffffff'; keyFiles = { 'dropnest-passkey-1.json': JSON.stringify(x), 'dropnest-passkey-2.json': 'broken' }; }
