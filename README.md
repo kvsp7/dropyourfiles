@@ -32,7 +32,7 @@ maintain and no service involved other than GitHub.
 |---|---|
 | **Transfer** | Files, folders, images and text, up to 500 MiB per file, with pause, resume and cancel |
 | **Preview and edit** | Images, PDF, video, audio and text in the browser; text files can be edited in place |
-| **Unlock** | A six-word passphrase, or a passkey with fingerprint, face or PIN |
+| **Unlock** | A generated passphrase, one of your own, or a passkey with fingerprint, face or PIN |
 | **Recovery** | A recovery code restores access without creating a new token |
 | **Encryption** | Optional AES-256-GCM encryption of files and file names before upload |
 | **Devices** | Desktop and mobile, light and dark mode |
@@ -69,11 +69,23 @@ The page opens GitHub's token form with the name, lifetime and permission filled
 
 ### 4. Choose how to unlock
 
-1. Keep **Generate a passphrase**. Write down the six words, and type them back to confirm.
-2. Leave the recovery code ticked. It lets you back in if you forget the words.
+1. Choose the option you prefer:
+
+   | Option | Best for |
+   |---|---|
+   | **Generate a passphrase** (recommended) | Strong protection without having to think of anything. You get six random words. |
+   | **Choose your own** | A passphrase you already have in mind. At least 16 characters, with a strength check. |
+   | **Use a passkey only** | Fingerprint, face or PIN, with nothing to remember. |
+
+2. Leave the recovery code ticked. It lets you back in if you forget the passphrase.
 3. Optionally, turn on file encryption. Files are then unreadable to GitHub, but are lost if you lose both
    the passphrase and your passkeys. No recovery code is available in this mode.
 4. Press **Lock the token**.
+
+> **Why six words?** The encrypted token is stored in a public repository, so anyone can download it and try
+> passphrases without limit. The encryption is only as strong as the passphrase. Six words picked at random
+> from a list of 7,776 give about 2 × 10²³ combinations. At a million guesses per second, that would take
+> billions of years to search. Eight random lowercase letters would take less than three days.
 
 ### 5. Save the configuration
 
@@ -81,7 +93,7 @@ The page opens GitHub's token form with the name, lifetime and permission filled
 2. Press **Commit changes**, and confirm.
 3. Return to your page, wait a minute, and press **Is it in place?**.
 
-Your page is ready. Unlock it with your six words on any device. To unlock with a fingerprint, face or PIN,
+Your page is ready. Unlock it with your passphrase on any device. To unlock with a fingerprint, face or PIN,
 choose **Add a passkey on this device** on the unlock screen.
 
 If something does not work, see [Troubleshooting](docs/DOCUMENTATION.md#troubleshooting).
