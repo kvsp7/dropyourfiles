@@ -65,6 +65,7 @@ On your new page, confirm that the site is yours, then follow the link to create
    new one, and your files stay. A token that never ends is convenient, but works until you delete it.
 2. Follow the link. GitHub's token form opens with the name, lifetime and permission filled in.
 3. Under **Repository access**, choose **Only select repositories** and select `my-drops`.
+   The button **Copy repo name** on your page copies the name for GitHub's search box.
 4. Under **Permissions**, check that **Contents** is set to **Read and write**.
 5. Press **Generate token**, copy the token, paste it into your page, and press **Check the token**.
 

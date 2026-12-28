@@ -131,7 +131,7 @@ The easy way: open [the project's page](https://kvsp7.github.io/dropyourfiles/).
 1. **Make sure this site is yours.** Check the address and press "This is my site".
 2. **Make a private repo for the files.** The page suggests `my-drops`. It must be Private.
 3. **Make a token for that repo only.**
-   - Under "Repository access" pick "Only select repositories" and choose the files repo.
+   - Under "Repository access" pick "Only select repositories" and choose the files repo. "Copy repo name" on the page copies its name for the search box.
    - "Contents" must say "Read and write".
    - Choose how long the token works: 1, 3 or 6 months, 1 year, or never ending. Paste it on the page and press "Check the token".
 4. **Choose your lock.** Take the six random words (recommended), your own passphrase, or a passkey only. Write the words down and type them back. The recovery code is already ticked. File encryption is optional.
@@ -302,7 +302,7 @@ The project was called dropnest until December 2026. The old name stays in `drop
 
 ## Testing and publishing changes
 
-On 29 December 2026 all 363 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
+On 29 December 2026 all 364 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
 
 | Command | What it does |
 | --- | --- |

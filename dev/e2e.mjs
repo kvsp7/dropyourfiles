@@ -1159,6 +1159,9 @@ await part('setup: how long the token works', async () => {
   const L = await computer({ viewport: { width: 375, height: 740 } });
   lastPage = L;
   await toTokenStep(L);
+  await btn(L, 'Copy repo name').click();
+  await btn(L, 'Copied').waitFor();
+  ok(await L.evaluate(() => navigator.clipboard.readText()) === who.repo && await L.locator('.step-body strong').filter({ hasText: who.repo }).isVisible(), 'the name of the files repo can be copied for GitHub');
   const life = L.getByLabel('How long should the token work?');
   const days = async () => new URL(await L.getByRole('link', { name: 'Open GitHub\'s token page' }).getAttribute('href')).searchParams.get('expires_in');
   ok((await life.locator('option').allTextContents()).join() === '1 month,3 months,6 months,1 year,Never ends' && await days() === '90', 'five lifetimes, three months at first');
