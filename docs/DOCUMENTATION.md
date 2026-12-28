@@ -177,7 +177,7 @@ This move has not been tried on the real GitHub yet. If step 4 gives an error, r
 
 ### Update the page
 
-Your copy never updates by itself. In your fork on GitHub, press "Sync fork", then "Update branch". **Never press "Discard commits"**: that would remove your config and passkey files. Then press "Check my setup" on the page.
+Your copy never updates by itself. "Check my setup" tells you when the project has a newer version. In your fork on GitHub, press "Sync fork", then "Update branch". **Never press "Discard commits"**: that would remove your config and passkey files. Then press "Check my setup" on the page.
 
 ## Passphrase, passkeys and recovery code
 
@@ -302,7 +302,7 @@ The project was called dropnest until December 2026. The old name stays in `drop
 
 ## Testing and publishing changes
 
-On 29 December 2026 all 360 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
+On 29 December 2026 all 363 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
 
 | Command | What it does |
 | --- | --- |

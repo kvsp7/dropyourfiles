@@ -1012,7 +1012,12 @@ await part('check my setup', async () => {
   const sums = readFileSync(join(ROOT, 'SHA256SUMS'), 'utf8').trim().split('\n').length;
   ok(new RegExp(`All ${sums} files match`).test(t), 'the site\'s files match SHA256SUMS', t.slice(-300));
   ok(!/: failed/.test(t) && (t.match(/: look at this/g) || []).length === 1 && /HTTPS: look at this/.test(t), 'every other check passes (this computer has no HTTPS)', t);
+  ok(/this copy is up to date/.test(t), 'it says that the copy is up to date');
   await shot(A, '13-checks');
+  fake.set.newer = true;
+  await btn(A, 'Check my setup').click();
+  ok(await sees(A, 'The project has a different version') && await A.getByText('Never press "Discard commits": that removes').first().isVisible(), 'a newer version of the project is noticed, with how to update');
+  await shot(A, '13-newer');
   fake.set.wide = true;
   tweak = { PREVIEW_CHARS: 5 };
   await btn(A, 'Check my setup').click();
@@ -1131,6 +1136,10 @@ await part('setup on a github.io address', async () => {
   await sees(G, 'cannot change this site');
   const t = await G.locator('.checks').innerText();
   ok(!/: (failed|look at this)/.test(t), 'on an HTTPS address every check passes', t);
+  fake.set = { siteRepo: 'dropnest', newer: true };
+  await btn(G, 'Check my setup').click();
+  ok(await G.getByRole('link', { name: 'Open my copy on GitHub' }).getAttribute('href') === 'https://github.com/test-owner/dropnest', 'for an update, a button opens the own copy');
+  await shot(G, '13-newer-link');
   await btn(G, 'Lock').click();
   await G.getByRole('button', { name: /^Forgot your passphrase/ }).waitFor();
   await G.locator('#pass').fill(PASS);

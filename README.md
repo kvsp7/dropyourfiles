@@ -99,6 +99,18 @@ choose **Add a passkey on this device** on the unlock screen.
 
 If something does not work, see [Troubleshooting](docs/DOCUMENTATION.md#troubleshooting).
 
+## Updating
+
+When a new version is released, **Check my setup** on your page tells you.
+
+1. Open your fork on GitHub.
+2. Press **Sync fork**, then **Update branch**.
+3. Wait a few minutes, and reload your page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
+
+Your passphrase, passkeys and files are kept.
+
+> **Do not press "Discard commits".** It would delete the configuration and passkey files in your fork.
+
 ## How it works
 
 ```mermaid
