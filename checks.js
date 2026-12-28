@@ -135,7 +135,8 @@ export async function checkAll(s) {
   await step('Token can save', () => checkWrite(s, info));
   await step('Token reaches only this repo', () => checkReach(s));
   const left = daysLeft(s);
-  out.push(line('Token lifetime', left ? left.days > 7 : null, left
+  if (!left && s.expires === 'never') out.push(line('Token lifetime', true, 'It never ends. Delete it on GitHub if you stop using DropYourFiles.'));
+  else out.push(line('Token lifetime', left ? left.days > 7 : null, left
     ? `${count(left.days, 'day')} left (until ${left.date}).` + (left.days > 7 ? '' : ' Make a new token and run setup again soon.')
     : 'The end date is not known. You can see it in the token\'s settings on GitHub.'));
   const who = await people(s);

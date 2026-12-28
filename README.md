@@ -61,11 +61,12 @@ On your new page, confirm that the site is yours, then follow the link to create
 
 ### 3. Create an access token
 
-The page opens GitHub's token form with the name, lifetime and permission filled in.
-
-1. Under **Repository access**, choose **Only select repositories** and select `my-drops`.
-2. Under **Permissions**, check that **Contents** is set to **Read and write**.
-3. Press **Generate token**, copy the token, paste it into your page, and press **Check the token**.
+1. Choose how long the token should work: 1, 3 or 6 months, 1 year, or never ending. When it ends, you make a
+   new one, and your files stay. A token that never ends is convenient, but works until you delete it.
+2. Follow the link. GitHub's token form opens with the name, lifetime and permission filled in.
+3. Under **Repository access**, choose **Only select repositories** and select `my-drops`.
+4. Under **Permissions**, check that **Contents** is set to **Read and write**.
+5. Press **Generate token**, copy the token, paste it into your page, and press **Check the token**.
 
 ### 4. Choose how to unlock
 

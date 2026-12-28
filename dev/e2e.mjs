@@ -1142,6 +1142,38 @@ await part('setup on a github.io address', async () => {
   config = keep;
 });
 
+await part('setup: how long the token works', async () => {
+  fake.reset();
+  const keep = config;
+  const pass = PASS;
+  config = null;
+  const L = await computer({ viewport: { width: 375, height: 740 } });
+  lastPage = L;
+  await toTokenStep(L);
+  const life = L.getByLabel('How long should the token work?');
+  const days = async () => new URL(await L.getByRole('link', { name: 'Open GitHub\'s token page' }).getAttribute('href')).searchParams.get('expires_in');
+  ok((await life.locator('option').allTextContents()).join() === '1 month,3 months,6 months,1 year,Never ends' && await days() === '90', 'five lifetimes, three months at first');
+  await life.selectOption('6 months');
+  ok(await days() === '180', 'the choice goes to GitHub');
+  await life.selectOption('Never ends');
+  ok(await days() === 'none' && !(await L.getByLabel('The token ends on').isVisible()), 'never: no end date is asked');
+  ok(await L.getByText('A token that never ends works until').isVisible(), 'and it says what that means');
+  await shot(L, '40-never');
+  await L.getByLabel('Token', { exact: true }).fill(who.token);
+  await btn(L, 'Check the token').click();
+  await L.getByText('How do you want to unlock?').waitFor();
+  await generated(L);
+  await finishSetup(L);
+  ok(/The token never ends/.test(await L.locator('.print-only').textContent()), 'the printed sheet says it too');
+  await unlock(L, PASS);
+  ok(await L.locator('.warn').filter({ hasText: 'token' }).count() === 0, 'after unlocking there is no warning about an end');
+  await btn(L, 'Check my setup').click();
+  ok(await sees(L, 'It never ends. Delete it on GitHub'), 'the setup check knows that it never ends');
+  await L.context().close();
+  config = keep;
+  PASS = pass;
+});
+
 await part('getting a copy, on the address of the project', async () => {
   const keep = config;
   config = null;
