@@ -11,7 +11,8 @@ import { copyButton, fill, h } from './util.js';
 
 function screen(title, ...intro) {
   const area = h('div');
-  const el = h('section', { class: 'sheet' }, h('h1', {}, title), intro, area,
+  const head = h('div', {}, h('h1', {}, title), intro);
+  const el = h('section', { class: 'sheet' }, head, area,
     h('p', {}, h('button', { type: 'button', class: 'link', onclick: () => route() }, 'Back to unlock')));
   show(wordmark(), el);
   let timer = 0;
@@ -24,6 +25,7 @@ function screen(title, ...intro) {
   el.addEventListener('pointerdown', watch);
   return {
     button: (label, run, cls = '') => runButton(label, run, cls, () => el),
+    head: (text, ...more) => fill(head, h('h1', {}, text), more),
     // open: this step holds the opened token, so the page does not wait here forever.
     step(open, ...content) {
       holding = open;
@@ -195,12 +197,28 @@ export function recoverScreen(config) {
     try { s = await makeSession(secret, config); } catch (e) {
       throw e.kind === 'auth' ? new Error('The token in this code has ended or was deleted. Go back and run setup again with a new token. Your files stay.') : e;
     }
-    p.step(true, h('h2', {}, 'The code works'),
-      h('p', {}, 'Make new words now, or you will need the code again next time.'),
-      p.button('Make new words', async () => { s.gh.stop(); await wordsStep(p, config, secret); }),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', onclick: () => enter(s) }, 'Only open my files'),
-        h('button', { type: 'button', class: 'quiet', onclick: async (e) => {
-          try { await navigator.clipboard.writeText(' '); e.target.textContent = 'Clipboard cleared'; } catch { e.target.textContent = 'Could not clear it. Copy any other text instead.'; }
-        } }, 'Clear the code from the clipboard')));
+    // The code is worth as much as the token, so it does not stay in the clipboard.
+    const wipe = () => navigator.clipboard.writeText(' ').then(() => true, () => false);
+    const clean = h('p', { class: 'small', role: 'status' });
+    const wiped = () => fill(clean, 'The code was removed from your clipboard. If your device keeps a clipboard history, delete it there too.');
+    if (await wipe()) wiped();
+    else {
+      fill(clean, 'The code is still in your clipboard. ', h('button', { type: 'button', class: 'link', onclick: async () => {
+        if (await wipe()) wiped(); else fill(clean, 'It could not be cleared. Copy any other text instead.');
+      } }, 'Remove it'));
+    }
+    p.head('You are back in', h('p', { class: 'good' }, 'Your recovery code works, and your files are safe.'));
+    p.step(true,
+      h('h2', {}, 'Make a new passphrase'),
+      h('p', {}, 'Recommended. You get six new words, so you do not need the code next time.'),
+      p.button('Make new words', async () => {
+        s.gh.stop();
+        p.head('Make a new passphrase', h('p', {}, 'Your token, passkeys, recovery code and files stay as they are.'));
+        await wordsStep(p, config, secret);
+      }),
+      h('h2', {}, 'Or go straight to your files'),
+      h('p', {}, 'Your old passphrase stays. If you do not remember it, you need the code again next time.'),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', onclick: () => enter(s) }, 'Only open my files')),
+      clean);
   }
 }

@@ -302,7 +302,7 @@ The project was called dropnest until December 2026. The old name stays in `drop
 
 ## Testing and publishing changes
 
-On 29 December 2026 all 374 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
+On 29 December 2026 all 375 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
 
 | Command | What it does |
 | --- | --- |
@@ -414,9 +414,9 @@ Download your files first. Then delete the token on GitHub, and after that both 
 
 The project is new and should be treated as a trial.
 
-**Tried on the real GitHub:** the token check, the first save, the config file, dropping a PDF, making a passkey and saving its file.
+**Tried on the real GitHub:** the token check, the first save, the config file, dropping a PDF, making a passkey and saving its file, and opening the page with a recovery code.
 
-**Not tried there yet:** the recovery code, changing the passphrase, shutting others out, a file over 25 MiB, moving to a fresh repo, and conflicts between two devices. Firefox, Safari and a screen reader are also open.
+**Not tried there yet:** changing the passphrase, shutting others out, a file over 25 MiB, moving to a fresh repo, and conflicts between two devices. Firefox, Safari and a screen reader are also open.
 
 **Not built:** resuming an upload after the page was closed, several nests on one site, cleaning Git history, and other languages.
 
