@@ -1558,6 +1558,12 @@ await part('the recovery code', async () => {
   await sees(R, 'can open it');
   await btn(R, 'Check my setup').click();
   await btn(R, 'Turn it off').click();
+  ok(await sees(R, 'Turn it off?'), 'turning the code off asks first');
+  await shot(R, '41-recovery-off');
+  await btn(R, 'Keep it').click();
+  ok(await btn(R, 'Turn it off').isVisible() && !(await btn(R, 'Yes, turn it off').isVisible()), 'and can be left as it is');
+  await btn(R, 'Turn it off').click();
+  await btn(R, 'Yes, turn it off').click();
   await sees(R, 'Turned off.');
   ok(await R.locator('.remind').count() === 0, 'and it is silent while the code is on');
   fake.set = { friend: true };
@@ -1622,6 +1628,7 @@ await part('the recovery code', async () => {
   fake.set = {};
   await btn(N, 'Check my setup').click();
   await btn(N, 'Turn it off').click();
+  await btn(N, 'Yes, turn it off').click();
   ok(await sees(N, 'Turned off.') && !paths().includes(RECOVERY), 'it can be turned off');
   // A code from an earlier token.
   await btn(N, 'Turn on the recovery code').click();

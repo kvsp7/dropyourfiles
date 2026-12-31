@@ -187,7 +187,12 @@ async function recoveryBox(s, el) {
     el.querySelector('.note').textContent = done;
   }) }, label);
   const on = (label) => act(label, () => turnOn(s), 'Saved in your private files repo.');
-  const off = act('Turn it off', () => setRecovery(s, null), 'Turned off. The history of the files repo still holds the old code. If someone may have seen it, choose "Shut everyone else out".');
+  const yes = act('Yes, turn it off', () => setRecovery(s, null), 'Turned off. The history of the files repo still holds the old code. If someone may have seen it, choose "Shut everyone else out".');
+  const keep = h('button', { type: 'button', class: 'quiet', onclick: () => { sure.hidden = true; off.hidden = false; off.focus(); } }, 'Keep it');
+  const sure = h('div', { class: 'warn', hidden: true },
+    h('p', {}, `Without the code, a ${s.kind === 'passkey' ? 'lost passkey' : 'forgotten passphrase'} means setting up again with a new token${s.kind === 'passkey' ? '' : ', unless you have a passkey'}. Your files stay. Turn it off?`),
+    h('div', { class: 'row' }, keep, yes));
+  const off = h('button', { type: 'button', class: 'link', onclick: () => { off.hidden = true; sure.hidden = false; keep.focus(); } }, 'Turn it off');
   fill(el, title, st.el,
     now === 'off' ? [
       h('p', {}, 'Off. If you forget your passphrase, you need a new token. With a recovery code in your private files repo, logging in to GitHub is enough to get back in.'),
@@ -197,7 +202,7 @@ async function recoveryBox(s, el) {
       now === 'on' ? h('p', { class: 'good' }, 'On. If you forget your passphrase, press "Forgot your passphrase?" on the unlock screen.')
         : h('p', { class: 'bad' }, 'The code in your files repo belongs to an older token and does not work.'),
       names && !alone ? h('p', { class: 'warn' }, SHARED + ' Remove them from the repo, then choose "Shut everyone else out". That ends every copy of the code.') : null,
-      h('div', { class: 'row' }, now === 'old' && alone ? on('Renew it') : null, off),
+      h('div', { class: 'row' }, now === 'old' && alone ? on('Renew it') : null, off), sure,
     ]);
 }
 
