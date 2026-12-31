@@ -1607,7 +1607,9 @@ await part('the recovery code', async () => {
   await N.getByLabel('Your GitHub name').fill('test-owner');
   await N.getByLabel('Name of your private files repo').fill('test files');
   ok(await N.getByText('Looks in test-owner/test files').isVisible(), 'it says where it looks for the code');
-  ok(await N.getByRole('link', { name: 'Open my code on GitHub' }).getAttribute('href') === 'https://github.com/test-owner/test%20files/blob/HEAD/.dropnest/recovery.txt', 'the link leads to the code on GitHub');
+  const back = encodeURIComponent('https://github.com/test-owner/test%20files/blob/HEAD/.dropnest/recovery.txt');
+  ok(await N.getByRole('link', { name: 'Open my code on GitHub' }).getAttribute('href') === `https://github.com/login?return_to=${back}`, 'the link leads to the code, through the sign-in page');
+  ok(await N.getByRole('link', { name: 'Sign in as test-owner' }).getAttribute('href') === `https://github.com/login?add_account=1&return_to=${back}`, 'and there is a way for who is signed in to another account');
   await shot(N, '26-recover');
   await N.getByLabel('Recovery code').fill(text.slice(0, -300));
   await btn(N, 'Open with this code').click();

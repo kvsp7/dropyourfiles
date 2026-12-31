@@ -164,12 +164,19 @@ export function recoverScreen(config) {
   function link() {
     const at = [owner.value.trim(), repo.value.trim()];
     from.textContent = at.map((x) => x || '?').join('/');
-    fill(where, at.every(Boolean) ? githubLink(`https://github.com/${at.map(encodeURIComponent).join('/')}/blob/HEAD/${RECOVERY}`, 'Open my code on GitHub', 'If the app does not show the code, come back here and copy the link.') : null);
+    // GitHub shows "not found" for a private repo unless the right account is signed in, so the way leads
+    // through its sign-in page. Who is signed in already goes straight on.
+    const file = encodeURIComponent(`https://github.com/${at.map(encodeURIComponent).join('/')}/blob/HEAD/${RECOVERY}`);
+    fill(where, at.every(Boolean) ? [
+      githubLink(`https://github.com/login?return_to=${file}`, 'Open my code on GitHub', 'If the app does not show the code, come back here and copy the link.'),
+      h('p', { class: 'small' }, 'GitHub shows 404? Then this browser is signed in to another account. ',
+        h('a', { href: `https://github.com/login?add_account=1&return_to=${file}`, target: '_blank', rel: 'noopener noreferrer' }, `Sign in as ${at[0]}`)),
+    ] : null);
   }
   link();
   p.step(false,
     h('h2', {}, '1. Copy the code'),
-    h('p', {}, 'GitHub opens. Log in if it asks, press the ', h('strong', {}, 'copy button'), ' above the code, and come back.'),
+    h('p', {}, 'GitHub opens. Sign in if it asks, press the ', h('strong', {}, 'copy button'), ' above the code, and come back.'),
     names, where,
     h('h2', {}, '2. Open your files'),
     p.button('Paste the code and open', async (say) => {
@@ -183,9 +190,9 @@ export function recoverScreen(config) {
       await open(say);
     }),
     byHand,
-    h('details', { class: 'fold' }, h('summary', {}, 'GitHub says "Page not found"?'),
+    h('details', { class: 'fold' }, h('summary', {}, 'Still 404?'),
       h('ul', {},
-        h('li', {}, 'You may be logged in to another GitHub account.'),
+        h('li', {}, 'On GitHub, click your picture at the top right, choose "Add account", and sign in to the account that owns the files repo. Then press the button again.'),
         h('li', {}, 'The name of the files repo may be different. Change it in step 1.'),
         h('li', {}, 'There may be no code: it was turned off, or your files are encrypted. Then go back and choose "Start again with a new token". Your files stay.'))));
 
