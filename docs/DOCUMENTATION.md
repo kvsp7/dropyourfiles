@@ -207,7 +207,7 @@ A passkey is saved on your device, or in an account such as Google or iCloud. Th
 
 ### Recovery code
 
-Setup saves the code in the private files repo as `.dropnest/recovery.txt`, unless you untick it. If you forget your words, log in to GitHub, copy the code, paste it on the page and get new words.
+Setup saves the code in the private files repo as `.dropnest/recovery.txt`, unless you untick it. If you forget your words, log in to GitHub, copy the code, press "Paste the code and open" on the page, and get new words.
 
 The code is worth as much as the token. Whoever can open your GitHub account can use it. There is none when files are encrypted or when other people can open the files repo.
 
@@ -302,7 +302,7 @@ The project was called dropnest until December 2026. The old name stays in `drop
 
 ## Testing and publishing changes
 
-On 29 December 2026 all 368 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
+On 29 December 2026 all 370 browser checks and 12 unit tests passed. They run against a pretend GitHub, so they do not prove how the real one behaves.
 
 | Command | What it does |
 | --- | --- |

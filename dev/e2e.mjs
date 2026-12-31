@@ -1595,19 +1595,22 @@ await part('the recovery code', async () => {
   await N.getByLabel('Name of your private files repo').fill('test files');
   ok(await N.getByRole('link', { name: 'Open my recovery code on GitHub' }).getAttribute('href') === 'https://github.com/test-owner/test%20files/blob/HEAD/.dropnest/recovery.txt', 'the link leads to the code on GitHub');
   await shot(N, '26-recover');
-  await N.getByLabel('Recovery code').fill(text.slice(0, -300));
+  await N.getByLabel('Or paste it here by hand').fill(text.slice(0, -300));
   await btn(N, 'Open with this code').click();
   ok(await sees(N, 'not a complete recovery code'), 'a cut-off code is refused');
-  await N.getByLabel('Recovery code').fill(text);
-  await btn(N, 'Open with this code').click();
-  await sees(N, 'The code works');
-  ok(await N.getByLabel('Recovery code').count() === 0, 'the code leaves the page');
+  await N.evaluate(() => navigator.clipboard.writeText('a shopping list'));
+  await btn(N, 'Paste the code and open').click();
+  ok(await sees(N, 'What you copied is not a recovery code'), 'something else in the clipboard is noticed');
+  await N.evaluate((x) => navigator.clipboard.writeText(x), text);
+  await btn(N, 'Paste the code and open').click();
+  ok(await sees(N, 'The code works'), 'one button pastes the code and opens');
+  ok(await N.getByLabel('Or paste it here by hand').count() === 0, 'the code leaves the page');
   await btn(N, 'Only open my files').click();
   await view(N);
   ok(await sees(N, 'before'), 'the code alone opens the files');
   await btn(N, 'Lock').click();
   await forgot(N, /^Use my recovery code/);
-  await N.getByLabel('Recovery code').fill(text);
+  await N.getByLabel('Or paste it here by hand').fill(text);
   await btn(N, 'Open with this code').click();
   await btn(N, 'Make new words').click();
   await N.locator('.words').waitFor();
@@ -1646,7 +1649,7 @@ await part('the recovery code', async () => {
   ok(await sees(N, 'On. If you forget') && read(RECOVERY) !== oldCode, 'and it can be renewed');
   await btn(N, 'Lock').click();
   await forgot(N, /^Use my recovery code/);
-  await N.getByLabel('Recovery code').fill(oldCode);
+  await N.getByLabel('Or paste it here by hand').fill(oldCode);
   await btn(N, 'Open with this code').click();
   ok(await sees(N, 'has ended or was deleted'), 'a code with a dead token says what to do');
 
@@ -1679,7 +1682,7 @@ await part('the recovery code', async () => {
   for (const [text2, works] of [[copied, false], [read(RECOVERY), true]]) {
     await N.goto(URL0);
     await forgot(N, /^Use my recovery code/);
-    await N.getByLabel('Recovery code').fill(text2);
+    await N.getByLabel('Or paste it here by hand').fill(text2);
     await btn(N, 'Open with this code').click();
     ok(await sees(N, works ? 'The code works' : 'has ended or was deleted'), works ? 'the new code works' : 'the copied code is dead');
   }
@@ -1905,7 +1908,7 @@ await part('a setup from before the new name', async () => {
     if (was.recovery) {
       await forgot(O, /^Use my recovery code/);
       ok(await O.getByLabel('Name of your private files repo').inputValue() === 'dropnest-files', 'the old name of the files repo is suggested');
-      await O.getByLabel('Recovery code').fill(was.recovery);
+      await O.getByLabel('Or paste it here by hand').fill(was.recovery);
       await btn(O, 'Open with this code').click();
       ok(await sees(O, 'The code works'), 'the old recovery code still opens it');
     }
