@@ -162,7 +162,7 @@ export function setupScreen(oldConfig) {
   const repo = input('repo', { value: usualRepo(oldConfig) });
   step('Make a private repo for the files', (el) => {
     fill(el,
-      h('p', {}, out('https://github.com/new?name=my-drops&visibility=private', 'Open GitHub\'s "new repository" page'), '. Pick ', h('strong', {}, 'Private'), ' and press "Create repository". Leave the rest as it is.'),
+      h('p', {}, out('https://github.com/new?name=my-drops&visibility=private', 'Open GitHub\'s "new repository" page'), '. Keep the name my-drops or choose your own, pick ', h('strong', {}, 'Private'), ', and press "Create repository". If you chose your own name, type it below.'),
       field('Owner (your GitHub user name)', owner),
       field('Name of the files repo', repo, 'DropYourFiles keeps a README.md with a list of your drops in this repo. Use a new repo, not one with a README you care about.'),
       action('Next', async () => {

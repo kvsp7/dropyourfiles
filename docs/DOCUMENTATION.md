@@ -122,14 +122,14 @@ You need a GitHub account with two-step login and a current version of Chrome, E
 
 The easy way: open [the project's page](https://kvsp7.github.io/dropyourfiles/). It takes you to the right place on GitHub for each step. By hand:
 
-1. On GitHub, open the project and press **Fork**, then "Create fork".
+1. On GitHub, open the project and press **Fork**, then "Create fork". You can choose another name; then use that name in the address in step 3.
 2. In your fork, open Settings, Pages. Choose the branch `main` and the folder `/ (root)`, and press Save.
 3. Wait a minute or two, then open `https://YOUR-NAME.github.io/dropyourfiles/`.
 
 ### Part 2: follow the five steps on the page
 
 1. **Make sure this site is yours.** Check the address and press "This is my site".
-2. **Make a private repo for the files.** The page suggests `my-drops`. It must be Private.
+2. **Make a private repo for the files.** The page suggests `my-drops`, but any name works: type your own in the box "Name of the files repo". It must be Private.
 3. **Make a token for that repo only.**
    - Under "Repository access" pick "Only select repositories" and choose the files repo. "Copy repo name" on the page copies its name for the search box.
    - "Contents" must say "Read and write".
