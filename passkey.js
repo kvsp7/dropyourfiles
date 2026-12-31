@@ -7,7 +7,7 @@ import { loadLists, pickWords } from './passphrase.js';
 import { S } from './settings.js';
 import { field, githubLink, input, placeConfig, placeFile, runButton, secretField, setupScreen } from './setup.js';
 import { RECOVERY } from './store.js';
-import { fill, h } from './util.js';
+import { copyButton, fill, h } from './util.js';
 
 function screen(title, ...intro) {
   const area = h('div');
@@ -83,8 +83,8 @@ async function wordsStep(p, config, secret) {
   roll();
   const old = config.passphraseKind === 'passkey' ? null : config; // a passkey-only setup starts anew
   p.step(true, shown,
-    h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', onclick: roll }, 'Give me another')),
-    h('p', {}, 'Write it on paper or save it in a password manager now. Do not take a screenshot.'),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'quiet', onclick: roll }, 'Give me another'), copyButton('Copy the words', () => words)),
+    h('p', {}, 'Save it in a password manager or write it on paper now, before you go on. Do not take a screenshot.'),
     secretField('Type it back, to prove you have it', again).el,
     p.button('Lock with these words', async (say) => {
       if (tidy(again.value, 'generated') !== words) throw new Error('What you typed back is not the same as the six words.');

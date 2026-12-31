@@ -201,6 +201,9 @@ await part('setup and token checks', async () => {
   const first = await A.locator('.words').textContent();
   await btn(A, 'Give me another').click();
   ok(await A.locator('.words').textContent() !== first, '"Give me another" gives other words');
+  await btn(A, 'Copy the words').click();
+  await btn(A, 'Copied').waitFor();
+  ok(await A.evaluate(() => navigator.clipboard.readText()) === await A.locator('.words').textContent(), 'the words can be copied, as shown after the change');
   await shot(A, '03-lock');
   await A.locator('#again').fill(first);
   await btn(A, 'Lock the token').click();
@@ -1615,6 +1618,10 @@ await part('the recovery code', async () => {
   await btn(N, 'Make new words').click();
   await N.locator('.words').waitFor();
   const fresh = await N.locator('.words').textContent();
+  await btn(N, 'Copy the words').click();
+  await btn(N, 'Copied').waitFor();
+  ok(await N.evaluate(() => navigator.clipboard.readText()) === fresh, 'new words can be copied too');
+  await shot(N, '42-new-words');
   await N.locator('#again').fill(fresh);
   await btn(N, 'Lock with these words').click();
   await btn(N, 'Is it in place?').waitFor({ timeout: 40000 });
