@@ -139,7 +139,7 @@ async function dropIt(page, folder, files) {
 async function view(page) {
   await page.getByRole('tab', { name: /^View your files/ }).click();
   await page.getByText('GitHub counts').waitFor();
-  await until(async () => !(await page.getByText('Loading…').isVisible()));
+  await until(async () => !(await page.locator('#page .note.busy').first().isVisible()));
 }
 const openDrop = async (page, name) => { const b = page.getByRole('button', { name, exact: true }); if (await b.getAttribute('aria-expanded') !== 'true') await b.click(); return page.locator('article', { has: b }); };
 
@@ -702,7 +702,7 @@ await part('picked up means this very content', async () => {
   ok(paths().includes('swap/a.txt'), 'a double-click does not pass the second press');
   await fake.outsider('swap/late.txt', utf8('nobody saw this'));
   await A.getByRole('button', { name: /^Remove .* for good/ }).click();
-  await until(async () => !(await A.getByText('Saving…').isVisible()));
+  await until(async () => !(await A.locator('#page .note.busy').first().isVisible()));
   await until(() => !paths().includes('once/o.txt'), 3000);
   ok(paths().includes('swap/late.txt'), 'a file that arrived after pickup is not removed with the drop');
 
@@ -1006,8 +1006,17 @@ await part('lock rules', async () => {
 
 await part('check my setup', async () => {
   await unlock(A);
+  fake.set.getDelay = 300;
   await btn(A, 'Check my setup').click();
+  const wait = A.locator('.note.busy');
+  await wait.waitFor();
+  const before = await wait.textContent();
+  const turning = await wait.evaluate((e) => getComputedStyle(e, '::before').animationName);
+  await shot(A, '13-busy');
+  fake.set.getDelay = 0;
+  ok(before === 'Checking your setup' && turning === 'turn', 'while it checks, a circle turns');
   await sees(A, 'Site files match their list');
+  ok(await A.locator('.note.busy').count() === 0, 'and it is gone when the answers are there');
   const t = await A.locator('.checks').innerText();
   const sums = readFileSync(join(ROOT, 'SHA256SUMS'), 'utf8').trim().split('\n').length;
   ok(new RegExp(`All ${sums} files match`).test(t), 'the site\'s files match SHA256SUMS', t.slice(-300));

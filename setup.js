@@ -7,7 +7,7 @@ import { questions } from './help.js';
 import { loadFrame, makePasskey, openConfig, passkeyPossible, sealConfig, sealRecovery, tidy, usualRepo } from './lock.js';
 import { loadLists, pickWords, weaknesses } from './passphrase.js';
 import { importFileKey, listDrops, loadState, setRecovery } from './store.js';
-import { b64, day, count, fill, h, rand, saveToDisk, unb64 } from './util.js';
+import { b64, day, count, fill, h, rand, saveToDisk, tell, unb64 } from './util.js';
 
 export const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 export const field = (label, input, hint) => h('div', { class: 'field' },
@@ -29,7 +29,7 @@ export function secretField(label, box, hint) {
 // scope() gives the part of the page that must not change meanwhile.
 export function runButton(label, run, cls, scope) {
   const note = h('p', { class: 'note', role: 'status' });
-  const say = (text, bad) => { note.className = bad ? 'note bad' : 'note'; note.textContent = text; };
+  const say = (text, bad) => tell(note, text, bad);
   const b = h('button', { type: 'button', class: cls, onclick: async () => {
     // Nothing there can change while the answers are being checked.
     const off = [...scope().querySelectorAll('button, input, select')].filter((x) => !x.disabled);

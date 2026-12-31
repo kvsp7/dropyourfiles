@@ -10,7 +10,7 @@ import { current, inUse, lock, stayUnlocked, work } from './session.js';
 import {
   dropFiles, expired, fetchFile, historyRewritten, listDrops, loadState, markGot, newJob, recoveryState, removeExpired, removeFiles, saveEdit, setKeep, setRecovery, uploadsFor,
 } from './store.js';
-import { clock, count, fill, h, saveToDisk, size, twoPress, utf8, when } from './util.js';
+import { clock, count, fill, h, saveToDisk, size, tell, twoPress, utf8, when } from './util.js';
 import { openZip, pack, squeezedShare } from './zip.js';
 
 const HISTORY = 'Git history still keeps a copy. For a true wipe, delete the whole files repo on GitHub.';
@@ -18,7 +18,7 @@ const HISTORY = 'Git history still keeps a copy. For a true wipe, delete the who
 // A status line, and a runner that turns every failure into plain words on that line.
 function status() {
   const el = h('p', { class: 'note', role: 'status' });
-  const say = (text, bad) => { el.className = bad ? 'note bad' : 'note'; el.textContent = text; };
+  const say = (text, bad) => tell(el, text, bad);
   const run = (job) => work(async () => {
     try { return await job(say); } catch (e) {
       if (e.kind === 'locked' || e.name === 'AbortError') return undefined;
@@ -99,7 +99,7 @@ export function mainScreen(s) {
     fill(setup, h('h2', { tabIndex: -1 }, 'Check my setup'), st.el, list, access, recovery);
     setup.querySelector('h2').focus();
     await st.run(async (say) => {
-      say('Checking…');
+      say('Checking your setup…');
       const all = await checkAll(s);
       say('');
       fill(list, all.map((c) => h('li', { class: c.ok === true ? 'good' : c.ok === false ? 'bad' : 'unsure' },
